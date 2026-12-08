@@ -15,7 +15,7 @@ const script = (greeting: string) => [
   "He designed me, built me and shipped me to the App Store. I'm an alarm that rings like a call.",
   "He also designed, built and grew GroceryBudget to 30,000+ users. It hit #1 in US App Store search for “grocery budget”.",
   "Before that, B2B SaaS at Velaro: inboxes, AI chatbots, workflow builders.",
-  "He works remote from the Philippines, happily on Australian hours.",
+  "He works remote from the Philippines, and fits around your team’s time zone.",
   "That's my time. Want to see how he built me?",
 ];
 
@@ -109,7 +109,7 @@ export function FifiCall({ onClose }: { onClose?: () => void }) {
   const pose = state === "ended" ? "celebrate" : last && done ? "pointing" : "talking";
 
   return (
-    <div className="phone-wrap relative mx-auto w-[min(78%,260px)] sm:w-[min(100%,310px)]">
+    <div className="phone-wrap relative mx-auto w-[min(78%,260px)] sm:w-[min(100%,310px)] stack-fill">
       <div className="phone-glow" aria-hidden="true" />
       <div className={`phone ${state === "ringing" ? "phone-ringing" : ""}`}>
         <div className="phone-screen">

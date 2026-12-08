@@ -10,7 +10,7 @@ export function ContactBand() {
           <p className="display max-w-[16ch] text-[clamp(1.9rem,4.4vw,3rem)] font-extrabold leading-[1.02] tracking-[-0.035em]">
             Hiring for product design or design engineering?
           </p>
-          <p className="mt-4 max-w-[40ch] text-[var(--ink-2)]">I work remote from the Philippines (UTC+8), which lines up with Australian business hours.</p>
+          <p className="mt-4 max-w-[40ch] text-[var(--ink-2)]">I work remote from the Philippines (UTC+8) and fit around your team, whether that’s Australia, Asia, Europe or the US.</p>
           <a href={`mailto:${site.email}`} className="link mt-6 inline-block break-all text-[clamp(1.05rem,2.2vw,1.35rem)] font-semibold">
             {site.email}
           </a>

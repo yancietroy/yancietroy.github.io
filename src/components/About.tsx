@@ -19,7 +19,7 @@ export function About() {
             <div className="w-40 md:w-full"><DitherPortrait /></div>
             <div className="label space-y-1.5 text-[var(--ink-3)]">
               <p>{site.location}</p>
-              <p>Remote, AU hours</p>
+              <p>Remote, any time zone</p>
             </div>
           </div>
 

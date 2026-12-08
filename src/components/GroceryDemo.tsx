@@ -72,7 +72,7 @@ export function GroceryDemo() {
   };
 
   return (
-    <div className="phone-wrap relative mx-auto w-[min(78%,270px)] sm:w-[min(100%,310px)]">
+    <div className="phone-wrap relative">
       <div className="phone-glow phone-glow-gb" aria-hidden="true" />
       <div className="phone phone-gb">
         <div className="phone-screen gb-screen">
@@ -169,9 +169,6 @@ export function GroceryDemo() {
           )}
         </div>
       </div>
-      <p className="label mt-4 text-center text-[0.68rem] text-[var(--ink-3)]">
-        A playable slice of GroceryBudget · <a href="https://www.grocerybudget.app/" className="link hover:text-[var(--ink)]">grocerybudget.app ↗</a>
-      </p>
     </div>
   );
 }

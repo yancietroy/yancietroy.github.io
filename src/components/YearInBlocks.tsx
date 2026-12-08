@@ -1,5 +1,6 @@
 import contributions from "@/content/contributions.json";
 import { projectsIn } from "@/content/projects";
+import { InView } from "./InView";
 
 type Product = "grocerybudget" | "fifi";
 // Written by scripts/contributions.mjs: date -> [leading product, level 1–4].
@@ -38,14 +39,14 @@ export function YearInBlocks() {
         the busier the day.
       </p>
 
-      <div className="card mt-8 p-4 md:p-6">
+      <InView className="card blocks-reveal mt-8 p-4 md:p-6">
         <div role="img" aria-label={`Days I committed code to ${grocery.name} and ${fifi.name}, ${from} to ${to}`} className="flex gap-[3px]">
           {columns.map((week, index) => {
             const first = week[0].date;
             const newMonth = index === 0 || first.getUTCMonth() !== columns[index - 1][0].date.getUTCMonth();
             // Phones show the last six months, so the blocks stay big enough to read.
             return (
-              <div key={week[0].iso} className={`flex min-w-0 flex-1 flex-col gap-[3px] ${index < columns.length - 26 ? "hidden sm:flex" : ""}`}>
+              <div key={week[0].iso} style={{ "--c": index } as React.CSSProperties} className={`block-col flex min-w-0 flex-1 flex-col gap-[3px] ${index < columns.length - 26 ? "hidden sm:flex" : ""}`}>
                 <span aria-hidden="true" className="label h-5 overflow-visible whitespace-nowrap text-[0.68rem] text-[var(--ink-3)]">
                   {newMonth && index < columns.length - 2 ? label(first, { month: "short" }) : ""}
                 </span>
@@ -83,7 +84,7 @@ export function YearInBlocks() {
             ))}
           </span>
         </div>
-      </div>
+      </InView>
     </section>
   );
 }

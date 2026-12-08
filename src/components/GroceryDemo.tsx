@@ -62,6 +62,10 @@ export function GroceryDemo() {
   const barColor = over ? "#ef4444" : share > 80 ? "#f59e0b" : "#22c55e";
 
   const toggle = (id: string) => setInCart((c) => (c.includes(id) ? c.filter((x) => x !== id) : [...c, id]));
+  const addNext = () => {
+    const next = all.find((i) => !inCart.includes(i.id));
+    if (next) setInCart((c) => [...c, next.id]);
+  };
   const checkout = () => {
     setDone(true);
     if (!over && inCart.length >= 5) unlock("under-budget");
@@ -84,15 +88,22 @@ export function GroceryDemo() {
 
           {!done ? (
             <>
-              <div className="px-5 pt-4">
-                <p className="display text-[1.45rem] font-bold leading-tight text-[#111]">Sunday Market</p>
-                <p className="text-[0.78rem] text-[#777]">Try it: tap what goes in the cart</p>
+              <div className="px-5 pt-3">
+                <div className="flex items-center justify-between text-[#222]" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>
+                  <span className="flex items-center gap-4">
+                    <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>
+                    <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor"><circle cx="12" cy="5" r="1.8" /><circle cx="12" cy="12" r="1.8" /><circle cx="12" cy="19" r="1.8" /></svg>
+                  </span>
+                </div>
+                <p className="mt-3 text-[1.55rem] font-bold leading-tight text-[#111]">Sunday Market</p>
+                <p className="text-[0.9rem] font-medium text-[#777]">SaveMore</p>
                 <div className="mt-3 grid grid-cols-3 text-[0.68rem] text-[#777]">
                   <span>Budget:</span>
                   <span className="text-center">Spent:</span>
                   <span className="text-right">{remaining < 0 ? "Over by:" : "Remaining:"}</span>
                 </div>
-                <div className="display grid grid-cols-3 text-[0.98rem] font-bold tabular-nums" aria-live="polite">
+                <div className="grid grid-cols-3 text-[1rem] font-bold tabular-nums" aria-live="polite">
                   <span className="text-[#111]">{money(BUDGET)}</span>
                   <span className="text-center text-[#111]">{money(spent)}</span>
                   <span className="text-right" style={{ color: remaining < 0 ? "#ef4444" : "#16a34a" }}>{money(Math.abs(remaining))}</span>
@@ -135,6 +146,14 @@ export function GroceryDemo() {
                 ))}
               </div>
 
+              <button
+                type="button"
+                onClick={addNext}
+                className="gb-fab absolute bottom-[78px] right-4 z-10"
+                aria-label="Add the next item to the cart"
+              >
+                +
+              </button>
               <div style={{ left: 0, right: 0, bottom: 0 }} className="gb-checkout pointer-events-none absolute bg-gradient-to-t from-white via-white/95 to-transparent px-5 pb-6 pt-8">
                 <button
                   type="button"
@@ -151,7 +170,7 @@ export function GroceryDemo() {
               <div className={`grid h-16 w-16 place-items-center rounded-full text-[1.8rem] text-white ${over ? "bg-[#ef4444]" : "bg-[#22c55e]"}`}>
                 {over ? "!" : "✓"}
               </div>
-              <p className="display mt-4 text-[1.35rem] font-bold leading-tight text-[#111]">{over ? "Over budget" : "Under budget"}</p>
+              <p className="mt-4 text-[1.45rem] font-bold leading-tight text-[#111]">{over ? "Over budget" : "Under budget"}</p>
               <p className="mt-1 text-[0.85rem] text-[#666]">
                 {money(spentTarget)} of {money(BUDGET)} · {over ? `${money(spentTarget - BUDGET)} over` : `${money(BUDGET - spentTarget)} left`}
               </p>

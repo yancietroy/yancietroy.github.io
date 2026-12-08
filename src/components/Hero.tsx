@@ -45,7 +45,7 @@ export function Hero() {
     <section className="hero shell grid items-center gap-14 pb-10 pt-10 md:pt-16 lg:grid-cols-[1fr_400px] lg:gap-10 lg:pb-16">
       <div>
         <p className="status-sticker settle">
-          <span className="status-dot" aria-hidden="true" /> Open to work · remote, any time zone
+          <span className="status-dot" aria-hidden="true" /> Looking for a full-time role · remote
         </p>
         <p className="display settle settle-2 mt-8 text-[clamp(1.3rem,2.4vw,1.7rem)] font-semibold text-[var(--ink-2)]">
           Hi! I&rsquo;m
@@ -55,7 +55,7 @@ export function Hero() {
         </h1>
         <p className="settle settle-3 mt-7 max-w-[44ch] text-[clamp(1.1rem,2vw,1.3rem)] leading-relaxed text-[var(--ink-2)]">
           Product designer who also builds. I designed, built and grew <PreviewPill project={grocery} /> to 30,000+ users, and shipped{" "}
-          <PreviewPill project={fifi} /> to the App Store. Before that, three years of B2B SaaS at Velaro and GrowthBox.
+          <PreviewPill project={fifi} /> to the App Store. Before that, three years of B2B SaaS at Velaro and GrowthBox. Now I&rsquo;m looking for a team to join full-time.
         </p>
         <div className="settle settle-4 mt-9 flex flex-wrap items-center gap-3">
           <Link href="/#work" className="button button-solid button-press">See work <span className="nudge-down">↓</span></Link>

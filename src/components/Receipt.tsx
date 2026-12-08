@@ -7,7 +7,6 @@ import { unlock } from "@/lib/secrets";
 const items = [
   { label: "GroceryBudget users", value: "30,000+" },
   { label: "US App Store search, “grocery budget”", value: "#1" },
-  { label: "Monthly revenue, six months", value: "20x" },
   { label: "Conversion to paid", value: "9x" },
   { label: "Fifi character voices", value: "10" },
   { label: "Velaro integrations QA’d", value: "20+" },

@@ -389,3 +389,23 @@ a:hover > .nudge-right, button:hover > .nudge-right { transform: translateX(3px)
 .blocks-reveal .block-col > span:not(:first-child) { opacity: 0; transform: scale(0.4); }
 .blocks-reveal[data-inview="true"] .block-col > span:not(:first-child) { animation: block-in 380ms var(--ease-out) forwards; animation-delay: calc(var(--c) * 14ms); }
 @keyframes block-in { to { opacity: 1; transform: none; } }
+
+/* Fifi's real call screen */
+.fifi-screen { position: relative; }
+.fifi-scrim-top { position: absolute; inset: 0 0 auto; height: 28%; z-index: 4; background: linear-gradient(rgb(6 24 46 / 0.85), rgb(6 24 46 / 0)); }
+.fifi-scrim-bottom { position: absolute; inset: auto 0 0; height: 48%; z-index: 6; background: linear-gradient(rgb(6 24 46 / 0), rgb(6 24 46 / 0.92)); }
+.fifi-dash { position: relative; flex: 1; height: 2px; overflow: hidden; border-radius: 2px; background: rgb(255 255 255 / 0.3); }
+.fifi-dash > span { position: absolute; inset: 0; transform-origin: left; transform: scaleX(0); background: #fff; }
+.fifi-dash > .fifi-dash-done { transform: scaleX(1); }
+.fifi-dash > .fifi-dash-on { animation: dash-fill linear forwards; }
+@keyframes dash-fill { to { transform: scaleX(1); } }
+.fifi-caption { position: absolute; inset: auto 16px 100px; z-index: 10; min-height: 52px; display: flex; align-items: flex-end; justify-content: center; text-align: center; color: #fff; font-size: 0.95rem; font-weight: 500; line-height: 1.35; text-shadow: 0 1px 6px rgb(6 24 46 / 0.9); animation: caption-in 300ms var(--ease-out); }
+@keyframes caption-in { from { opacity: 0; transform: translateY(4px); } }
+.fifi-ctl { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 999px; background: rgb(255 255 255 / 0.16); border: 1px solid rgb(255 255 255 / 0.2); backdrop-filter: blur(8px); transition: transform 160ms var(--ease-out), background-color 160ms ease; }
+.fifi-ctl:hover { transform: scale(1.06); background: rgb(255 255 255 / 0.24); }
+.fifi-alert { padding: 0.85rem; border-radius: 22px; background: rgb(30 30 34 / 0.55); backdrop-filter: blur(18px); border: 1px solid rgb(255 255 255 / 0.12); }
+.call-accept-pill { animation: accept-bounce 1.6s var(--ease-out) infinite; }
+.gb-screen { font-family: var(--font-grocery), var(--font-body), sans-serif; }
+.gb-fab { display: grid; place-items: center; width: 50px; height: 50px; border-radius: 999px; background: #52b57a; color: #fff; font-size: 1.8rem; font-weight: 300; line-height: 1; box-shadow: 0 8px 18px -6px rgb(11 93 69 / 0.6); transition: transform 160ms var(--ease-out); }
+.gb-fab:hover { transform: scale(1.06); }
+.gb-fab:active { transform: scale(0.94); }

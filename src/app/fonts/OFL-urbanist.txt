@@ -1,0 +1,3 @@
+Urbanist (Urbanist-Medium.ttf, Urbanist-Bold.ttf) is by Corey Hu and licensed under the SIL Open Font License 1.1.
+Copied from the GroceryBudget app (../grocerybudget/assets/fonts) so the hero cart uses the app's own type.
+https://openfontlicense.org

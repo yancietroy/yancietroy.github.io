@@ -1,22 +1,27 @@
 import { site } from "@/content/site";
+import { HireForm } from "./HireForm";
 
 export function ContactBand() {
   return (
     <section id="contact" className="shell py-14 md:py-20" aria-labelledby="contact-title">
       <h2 id="contact-title" className="section-title">Contact</h2>
-      <div className="card mt-8 p-6 md:p-10">
-        <p className="display max-w-[22ch] text-[clamp(1.7rem,4vw,2.6rem)] font-bold leading-[1.05] tracking-[-0.03em]">
-          Hiring for product design or design engineering?
-        </p>
-        <a href={`mailto:${site.email}`} className="link mt-6 inline-block break-all text-[clamp(1.1rem,2.4vw,1.5rem)] font-semibold">
-          {site.email}
-        </a>
-        <div className="label mt-10 flex flex-wrap gap-x-6 gap-y-3 text-[var(--ink-3)]">
-          <a className="hover:text-[var(--ink)]" href={site.linkedin}>LinkedIn ↗</a>
-          {site.resumes.map((resume) => (
-            <a key={resume.href} className="hover:text-[var(--ink)]" href={resume.href}>{resume.label} ↓</a>
-          ))}
+      <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_1.1fr]">
+        <div className="card flex flex-col p-6 md:p-10">
+          <p className="display max-w-[16ch] text-[clamp(1.9rem,4.4vw,3rem)] font-extrabold leading-[1.02] tracking-[-0.035em]">
+            Hiring for product design or design engineering?
+          </p>
+          <p className="mt-4 max-w-[40ch] text-[var(--ink-2)]">I work remote from the Philippines (UTC+8), which lines up with Australian business hours.</p>
+          <a href={`mailto:${site.email}`} className="link mt-6 inline-block break-all text-[clamp(1.05rem,2.2vw,1.35rem)] font-semibold">
+            {site.email}
+          </a>
+          <div className="label mt-auto flex flex-wrap gap-x-6 gap-y-3 pt-10 text-[var(--ink-3)]">
+            <a className="hover:text-[var(--ink)]" href={site.linkedin}>LinkedIn ↗</a>
+            {site.resumes.map((resume) => (
+              <a key={resume.href} className="hover:text-[var(--ink)]" href={resume.href}>{resume.label} ↓</a>
+            ))}
+          </div>
         </div>
+        <HireForm />
       </div>
     </section>
   );

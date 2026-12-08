@@ -16,7 +16,7 @@ export function ProjectCard({ project }: { project: PortfolioProject }) {
   const live = project.links?.[0];
 
   return (
-    <Spotlight color={theme.accent} className="card group flex flex-col p-2.5 transition-colors">
+    <Spotlight color={theme.accent} className="card card-tinted group flex flex-col p-2.5 transition-[border-color,transform] duration-300 hover:-translate-y-1">
       <Link href={`/work/${project.slug}/`} aria-label={`${project.name} case study`} className="block">
         <ProjectPreview
           slides={slidesFor(project)}

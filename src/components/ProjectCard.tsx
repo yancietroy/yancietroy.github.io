@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { PortfolioProject } from "@/content/projects";
+import { FifiCallButton } from "./FifiCallButton";
 import { ProjectPreview, type Slide } from "./ProjectPreview";
 import { Spotlight } from "./Spotlight";
 
@@ -31,8 +32,11 @@ export function ProjectCard({ project }: { project: PortfolioProject }) {
           {project.period && <p className="label text-[var(--ink-3)]">{project.period}</p>}
         </div>
         <p className="mt-2 text-[0.98rem] leading-relaxed text-[var(--ink-2)]">{project.summary}</p>
-        {project.highlight && (
-          <p className="label mt-3" style={{ color: theme.accent }}>{project.highlight}</p>
+        {(project.highlight || project.slug === "fifi") && (
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
+            {project.highlight && <p className="label" style={{ color: theme.accent }}>{project.highlight}</p>}
+            {project.slug === "fifi" && <FifiCallButton />}
+          </div>
         )}
         <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-5">
           <Link href={`/work/${project.slug}/`} className="label link text-[var(--ink)]">Case study →</Link>

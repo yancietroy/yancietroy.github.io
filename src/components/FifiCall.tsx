@@ -16,14 +16,14 @@ const script = (greeting: string) => [
   "He also designed, built and grew GroceryBudget to 30,000+ users. It hit #1 in US App Store search for “grocery budget”.",
   "Before that, B2B SaaS at Velaro: inboxes, AI chatbots, workflow builders.",
   "He works remote from the Philippines, happily on Australian hours.",
-  "That's my time. Want to see the work?",
+  "That's my time. Want to see how he built me?",
 ];
 
 const greetingFor = (hour: number) => (hour < 5 ? "Hey, night owl" : hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening");
 const clock = (seconds: number) => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
 
 /** The hero's phone: Fifi rings, you pick up, and she introduces Troy in captions (voice optional). */
-export function FifiCall() {
+export function FifiCall({ onClose }: { onClose?: () => void }) {
   const [state, setState] = useState<State>("ringing");
   const [lines, setLines] = useState(() => script("Hi"));
   const [line, setLine] = useState(0);
@@ -125,7 +125,7 @@ export function FifiCall() {
               <div className="relative mt-6 grid place-items-center">
                 <span className="ring-pulse" aria-hidden="true" />
                 <span className="ring-pulse ring-pulse-2" aria-hidden="true" />
-                <Image src={assetPath("/work/fifi/char-caller.webp")} alt="" width={112} height={112} priority className="relative rounded-full border-2 border-white/20" />
+                <Image src={assetPath("/work/fifi/char-caller.webp")} alt="" width={112} height={112} className="relative rounded-full border-2 border-white/20" />
               </div>
               <p className="display mt-5 text-[2rem] font-bold leading-none text-white">Fifi</p>
               <p className="mt-2 text-[0.82rem] text-white/60">calling about Troy</p>
@@ -160,7 +160,7 @@ export function FifiCall() {
               </div>
               {last && done ? (
                 <div className="mt-4 grid gap-2">
-                  <a href="#work" onClick={hangUp} className="rounded-full bg-[#ffee98] py-2.5 text-center text-[0.85rem] font-semibold text-[#06182e]">Show me the work</a>
+                  <a href="/work/fifi/" onClick={hangUp} className="rounded-full bg-[#ffee98] py-2.5 text-center text-[0.85rem] font-semibold text-[#06182e]">See how I built Fifi</a>
                   <a href={`mailto:${site.email}`} className="rounded-full border border-white/25 py-2.5 text-center text-[0.85rem] font-semibold text-white">Email Troy</a>
                 </div>
               ) : (
@@ -181,21 +181,19 @@ export function FifiCall() {
                 <Image src={assetPath(`/work/fifi/char-${state === "ended" ? "celebrate" : "wave"}.webp`)} alt="" fill sizes="170px" className="object-contain" />
               </div>
               <p className="caption mt-4 text-left">
-                {state === "ended" ? "Thanks for picking up. The work is right below." : "No worries, I'll keep it short: the work is right below."}
+                {state === "ended" ? "Thanks for picking up! The case study has the rest." : "No worries. I'll be on the case study page if you change your mind."}
               </p>
               <div className="mt-auto grid w-full gap-2 pt-6">
-                <a href="#work" className="rounded-full bg-[#ffee98] py-2.5 text-[0.85rem] font-semibold text-[#06182e]">See the work ↓</a>
+                <a href="/work/fifi/" className="rounded-full bg-[#ffee98] py-2.5 text-[0.85rem] font-semibold text-[#06182e]">See how I built Fifi</a>
                 <button type="button" onClick={answer} className="rounded-full border border-white/25 py-2.5 text-[0.85rem] font-semibold text-white">
                   {state === "ended" ? "Call again" : "Call back"}
                 </button>
+                {onClose && <button type="button" onClick={onClose} className="py-1.5 text-[0.8rem] text-white/60 hover:text-white">Close</button>}
               </div>
             </div>
           )}
         </div>
       </div>
-      <p className="label mt-4 text-center text-[0.68rem] text-[var(--ink-3)]">
-        Fifi, an alarm I designed and built · <a href="/work/fifi/" className="link hover:text-[var(--ink)]">case study</a>
-      </p>
     </div>
   );
 }

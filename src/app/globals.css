@@ -155,12 +155,12 @@ img { max-width: 100%; }
   height: 120%;
   z-index: -1;
   background:
-    radial-gradient(40% 50% at 78% 40%, rgb(255 238 152 / 0.10), transparent 70%),
-    radial-gradient(35% 45% at 15% 30%, rgb(127 214 160 / 0.08), transparent 70%);
+    radial-gradient(40% 50% at 78% 40%, rgb(127 214 160 / 0.12), transparent 70%),
+    radial-gradient(35% 45% at 15% 30%, rgb(255 238 152 / 0.06), transparent 70%);
   pointer-events: none;
 }
 .name-gradient {
-  background: linear-gradient(100deg, #7fd6a0 0%, #ffee98 55%, #bcd6ff 100%);
+  background: linear-gradient(100deg, #7fd6a0 0%, #b9f0c9 45%, #ffee98 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -239,6 +239,19 @@ img { max-width: 100%; }
 .phone-chip { padding: 0.4rem 0.75rem; border-radius: 999px; background: rgb(255 255 255 / 0.1); color: #fff; font-size: 0.75rem; }
 .phone-chip[aria-pressed="true"] { background: #ffee98; color: #06182e; }
 
+
+/* GroceryBudget demo phone: the app's green bezel, white screen */
+.phone-gb { background: linear-gradient(145deg, #0e6e52, #064a37 45%, #0b5d45); box-shadow: 0 0 0 1px #13805f, 0 30px 80px -20px rgb(0 0 0 / 0.8), inset 0 0 0 1px rgb(255 255 255 / 0.08); }
+.gb-screen { position: relative; background: #fff; color: #111; }
+.phone-glow-gb { background: radial-gradient(closest-side, rgb(127 214 160 / 0.22), transparent); }
+.gb-list { scrollbar-width: none; }
+.gb-list::-webkit-scrollbar { display: none; }
+.gb-check { display: grid; flex: none; place-items: center; width: 22px; height: 22px; border-radius: 999px; border: 2px solid #c4c4c4; color: #fff; font-size: 0.72rem; font-weight: 700; transition: background-color 160ms ease, border-color 160ms ease, transform 200ms var(--ease-out); }
+.gb-check-on { background: #22c55e; border-color: #22c55e; transform: scale(1.08); }
+.gb-item:hover .gb-check:not(.gb-check-on) { border-color: #22c55e; }
+.gb-hint { box-shadow: 0 0 0 0 rgb(34 197 94 / 0.5); animation: hint 1.6s infinite; }
+@keyframes hint { 70% { box-shadow: 0 0 0 10px rgb(34 197 94 / 0); } 100% { box-shadow: 0 0 0 0 rgb(34 197 94 / 0); } }
+
 /* Work belt under the hero */
 .marquee { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
 .marquee-track { display: flex; width: max-content; animation: belt 70s linear infinite; }
@@ -316,6 +329,14 @@ img { max-width: 100%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .marquee-track, .phone-ringing, .call-accept, .cat-bob, .ring-pulse, .status-dot { animation: none !important; }
+  .marquee-track, .phone-ringing, .call-accept, .cat-bob, .ring-pulse, .status-dot, .gb-hint { animation: none !important; }
   .marquee { overflow-x: auto; }
 }
+
+/* Fifi's call, opened from her card */
+.call-dialog { width: min(100vw - 24px, 380px); max-height: 100dvh; margin: auto; padding: 24px 0; border: 0; background: transparent; color: var(--ink); overflow: visible; }
+.call-dialog::backdrop { background: rgb(6 24 46 / 0.85); backdrop-filter: blur(6px); }
+.call-dialog[open] { animation: settle 320ms var(--ease-out); }
+.call-open { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.4rem 0.8rem; border-radius: 999px; background: #ffee98; color: #06182e; font-family: var(--font-mono), monospace; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+.call-open:hover { filter: brightness(1.05); }
+.call-open .ring-dot { width: 8px; height: 8px; border-radius: 999px; background: #30d158; animation: dot-pulse 1.6s infinite; }

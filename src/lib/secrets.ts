@@ -2,6 +2,7 @@
 // Kept in localStorage so a returning visitor keeps what they found.
 
 export const secrets = {
+  "under-budget": { name: "Budget hero", hint: "Checked out 5+ items under budget" },
   "picked-up": { name: "Picked up", hint: "Answered Fifi's call" },
   "declined": { name: "Do not disturb", hint: "Declined Fifi's call" },
   "full-call": { name: "Stayed on the line", hint: "Heard the whole call" },

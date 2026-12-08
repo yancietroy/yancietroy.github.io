@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { projectsIn } from "@/content/projects";
 import { site } from "@/content/site";
-import { FifiCall } from "./FifiCall";
+import { GroceryDemo } from "./GroceryDemo";
 
 export function Hero() {
   const [grocery, fifi] = projectsIn("product");
@@ -35,12 +35,12 @@ export function Hero() {
           <a href={`mailto:${site.email}`} className="button button-line">Email me</a>
         </div>
         <p className="label settle settle-4 mt-8 text-[var(--ink-3)]">
-          <span className="hidden lg:inline">Psst. Someone&rsquo;s calling →</span>
-          <span className="lg:hidden">Psst. Someone&rsquo;s calling ↓</span>
+          <span className="hidden lg:inline">Try the cart, it works →</span>
+          <span className="lg:hidden">Try the cart, it works ↓</span>
         </p>
       </div>
       <div className="settle settle-3">
-        <FifiCall />
+        <GroceryDemo />
       </div>
     </section>
   );

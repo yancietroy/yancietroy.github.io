@@ -16,6 +16,7 @@ export function ContactBand() {
           </a>
           <div className="label mt-auto flex flex-wrap gap-x-6 gap-y-3 pt-10 text-[var(--ink-3)]">
             <a className="hover:text-[var(--ink)]" href={site.linkedin}>LinkedIn ↗</a>
+            <a className="hover:text-[var(--ink)]" href={site.dribbble}>Dribbble ↗</a>
             {site.resumes.map((resume) => (
               <a key={resume.href} className="hover:text-[var(--ink)]" href={resume.href}>{resume.label} ↓</a>
             ))}

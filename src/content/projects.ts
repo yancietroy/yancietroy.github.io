@@ -124,6 +124,42 @@ export const projects: readonly PortfolioProject[] = [
       { src: img("grocerybudget", "price-memory.webp"), alt: "Rice prices at three stores, with the cheapest marked", caption: "Price memory: what an item cost at each store.", phone: true },
       { src: img("grocerybudget", "marketing-site.webp"), alt: "The grocerybudget.app home page", caption: "grocerybudget.app, which I also design, write and run.", wide: true },
     ],
+    deepDive: {
+      title: "Three paywall tests, and why I shipped the ones that looked worse",
+      intro:
+        "After the onboarding and paywall redesign, I ran three tests on what to give away and how hard to push for the sale. Each had a pre-set rule for what would count as a win, so I couldn't talk myself into a result after the fact.",
+      sections: [
+        {
+          heading: "Free scans: does scarcity sell?",
+          body: [
+            "The theory was that removing the free label and receipt scans would push more people to pay. It did the opposite. Without the free scans, purchases per onboarded user fell from 15.5% to 9.9% (p ≈ 0.049).",
+            "Paywall views were the same in both groups, 89% vs 91%. So scarcity didn't put the paywall in front of more people. It only stopped them using the feature that sells the app. I kept the free scans.",
+          ],
+        },
+        {
+          heading: "Free trial or no trial",
+          body: [
+            "On the yearly plan, no trial converted at 2.26% and the trial at 2.07%. At about two conversions a day, significance was out of reach, so I set a deadline up front and agreed to call it on direction. No trial shipped.",
+          ],
+        },
+        {
+          heading: "Hard or soft paywall",
+          body: [
+            "A hard paywall in onboarding brought 17% more payers (3.50% vs 2.98%), and more early revenue per customer. It looked like a win.",
+            "But the difference was noise (p ≈ 0.52), it missed the +50% bar I set before starting, and day-7 retention was 59% lower. Most people who hit the hard wall and started a trial abandoned it. Trading the app's long-term users for a noisy bump wasn't worth it, so the soft paywall shipped.",
+          ],
+          shots: [
+            { src: img("grocerybudget", "pricing-tests.webp"), alt: "Three result cards: free scans 15.5% vs 9.9%, no trial 2.26% vs trial 2.07%, hard paywall 3.50% vs soft 2.98%", caption: "The three tests and what shipped. Green is the variant that shipped.", wide: true },
+          ],
+        },
+        {
+          heading: "What I built from it",
+          body: [
+            "Three in four trials in the hard-paywall group were abandoned. So the paywall now shows a timeline of what happens and when, a reminder goes out on day five before the trial ends, and an exit survey asks people who close the paywall why, split by variant, so the next test starts from their reasons instead of my guesses.",
+          ],
+        },
+      ],
+    },
     build:
       "Designed in Figma and built in React Native and Expo with TypeScript and Firebase, through AI-assisted development with Claude Code. Scanning runs on the Gemini API behind Firebase Cloud Functions. I run the whole pipeline: analytics in PostHog, subscriptions in RevenueCat, releases to both stores, and the content site.",
     links: [{ label: "grocerybudget.app", href: "https://www.grocerybudget.app/" }],
@@ -257,6 +293,9 @@ export const projects: readonly PortfolioProject[] = [
           heading: "Measuring it",
           body: [
             "Bot reports split conversations into resolved, transferred and abandoned, and compare bot and agent ratings, so a team can see where the bot helps and where it should hand off sooner.",
+          ],
+          shots: [
+            { src: img("velaro", "chatbot-reports.webp"), alt: "AI chatbot report with resolution, transfer and abandonment rates and bot resolution versus agent handover", caption: "Resolution, transfer and abandonment, and how often the bot hands over.", wide: true },
           ],
         },
         {

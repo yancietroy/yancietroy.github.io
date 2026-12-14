@@ -75,7 +75,7 @@ export const projects: readonly PortfolioProject[] = [
     platform: "iOS and Android",
     builtWith: "React Native, Expo, TypeScript, Firebase",
     theme: { bg: "#0b5d45", fg: "#f2fbf5", accent: "#7fd6a0", soft: "#dcefe2" },
-    cover: { src: img("grocerybudget", "hero-v2.webp"), alt: "Three GroceryBudget screens: insights, an active cart and a budget ring", caption: "Insights, an active cart, and a trip summary." },
+    cover: { src: img("grocerybudget", "hero-v18.webp"), alt: "Three GroceryBudget screens: weekly insights, an active cart and a trip recap", caption: "Insights, an active cart, and a trip recap." },
     proof: [
       "30,000+ users on the App Store and Google Play",
       "Reached #1 in US App Store search for “grocery budget”",
@@ -102,11 +102,12 @@ export const projects: readonly PortfolioProject[] = [
       },
     ],
     gallery: [
-      { src: img("grocerybudget", "store-screenshots.webp"), alt: "Six App Store screenshots for GroceryBudget", caption: "The App Store screenshot set. I design and test these as part of the product.", wide: true },
-      { src: img("grocerybudget", "label-scan.webp"), alt: "A shopping list next to the camera scanning a cabbage price label", caption: "Price-tag scanning reads the name and price straight off the shelf label." },
+      { src: img("grocerybudget", "store-screenshots-v18.webp"), alt: "Six App Store screenshots for GroceryBudget", caption: "The App Store screenshot set. I design and test these as part of the product.", wide: true },
+      { src: img("grocerybudget", "add-items.webp"), alt: "The add-items sheet next to the camera scanning a potato chips shelf label", caption: "Scan a shelf label, say the list out loud, or paste it in. Prices fill in." },
       { src: img("grocerybudget", "receipt-scan.webp"), alt: "A receipt being scanned and the parsed list of 47 items", caption: "Receipt scanning turns a 47-item receipt into a reviewed trip." },
-      { src: img("grocerybudget", "inside-cart.webp"), alt: "An active cart with budget, spent and remaining", caption: "The cart, built for a thumb and a glance." },
-      { src: img("grocerybudget", "insights.webp"), alt: "Spending insights by week and store", caption: "Insights show where the money went, by week, store and category." },
+      { src: img("grocerybudget", "cart.webp"), alt: "An active cart with budget, spent and remaining", caption: "The cart, built for a thumb and a glance.", phone: true },
+      { src: img("grocerybudget", "insights-v18.webp"), alt: "Weekly insights with total spent and recent carts", caption: "Insights show where the money went, week by week.", phone: true },
+      { src: img("grocerybudget", "price-memory.webp"), alt: "Rice prices at three stores, with the cheapest marked", caption: "Price memory: what an item cost at each store.", phone: true },
       { src: img("grocerybudget", "marketing-site.webp"), alt: "The grocerybudget.app home page", caption: "grocerybudget.app, which I also design, write and run.", wide: true },
     ],
     build:

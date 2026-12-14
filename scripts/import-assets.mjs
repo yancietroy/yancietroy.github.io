@@ -28,8 +28,6 @@ const map = {
     "allie-clinic/07": "mobile-and-integrations",
   },
   grocerybudget: {
-    "grocerybudget-app/03": "store-screenshots",
-    "grocerybudget-app/04": "label-scan",
     "grocerybudget-app/05": "receipt-scan",
     "grocerybudget-app/06": "marketing-site",
   },

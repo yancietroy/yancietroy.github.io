@@ -301,7 +301,7 @@ export const projects: readonly PortfolioProject[] = [
         {
           heading: "Shipping it",
           body: [
-            "I wrote the requirements and acceptance criteria for each state, worked with our engineering team in Belarus during the build, reviewed builds against the Figma states and QA'd the flows before release. The chatbot shipped as part of Velaro's platform on the website widget, SMS and WhatsApp.",
+            "I wrote the requirements and acceptance criteria for each state, worked with engineering during the build, reviewed builds against the Figma states and QA'd the flows before release. The chatbot shipped as part of Velaro's platform on the website widget, SMS and WhatsApp.",
           ],
         },
       ],

@@ -258,9 +258,6 @@ export const projects: readonly PortfolioProject[] = [
           body: [
             "Bot reports split conversations into resolved, transferred and abandoned, and compare bot and agent ratings, so a team can see where the bot helps and where it should hand off sooner.",
           ],
-          shots: [
-            { src: img("velaro", "chatbot-reports.webp"), alt: "AI chatbot report with resolution, transfer and abandonment rates and bot resolution versus agent handover", caption: "Resolution, transfer and abandonment, and how often the bot hands over.", wide: true },
-          ],
         },
         {
           heading: "Shipping it",

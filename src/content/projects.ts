@@ -32,6 +32,19 @@ export interface Decision {
   body: string;
 }
 
+export interface DeepDiveSection {
+  heading: string;
+  body: readonly string[];
+  shots?: readonly Shot[];
+}
+
+/** A long-form story about one feature, shown between the decisions and the screens. */
+export interface DeepDive {
+  title: string;
+  intro: string;
+  sections: readonly DeepDiveSection[];
+}
+
 export interface PortfolioProject {
   slug: string;
   /** One short approved stat for the home page card */
@@ -58,6 +71,7 @@ export interface PortfolioProject {
   gallery: readonly Shot[];
   /** How it was built, for things Troy built himself */
   build?: string;
+  deepDive?: DeepDive;
   links?: readonly { label: string; href: string }[];
 }
 
@@ -185,7 +199,7 @@ export const projects: readonly PortfolioProject[] = [
       "Primary QA for 20+ third-party integrations",
     ],
     context:
-      "Velaro lets support teams answer live chat, SMS, WhatsApp and calls from one place, with AI chatbots handling the first reply. I joined as a product designer and owned core surfaces from Figma through release, working with engineering every day. As the team shrank, my role grew to cover requirements, acceptance criteria, QA and integrations.",
+      "Velaro lets support teams answer live chat, SMS, WhatsApp and calls from one place, with AI chatbots handling the first reply. I joined as a product designer and owned core surfaces from Figma through release, working with engineering every day. Over time my role grew to cover requirements, acceptance criteria, QA and integrations.",
     scope: ["Agent inbox", "Chat window and Chat Window Designer", "AI chatbot builder and knowledge training", "Visual workflow builder", "IVR and sentiment analysis", "Reporting and SLA", "Admin and settings", "Design system"],
     decisions: [
       {
@@ -201,10 +215,64 @@ export const projects: readonly PortfolioProject[] = [
         body: "Legacy pages and new features had drifted apart. I built and maintained a Tailwind-based design system that engineering adopted across the platform, so new work and old pages converged on the same parts.",
       },
     ],
+    deepDive: {
+      title: "Teaching a support bot when to stop talking",
+      intro:
+        "Velaro's AI chatbot answers the first message on a customer's website, SMS or WhatsApp. I co-designed, with one other designer, how admins train it, how they check what it learned, and what happens when it doesn't know the answer.",
+      sections: [
+        {
+          heading: "The problem",
+          body: [
+            "A bot that answers wrong is worse than no bot. Admins didn't trust AI answers they couldn't see, and customers got stuck when the bot guessed. We needed three things: easy ways to feed the bot good content, a way to check what it learned, and a clean exit to a person when it's out of its depth.",
+          ],
+        },
+        {
+          heading: "Research and benchmarks",
+          body: [
+            "I benchmarked how Intercom, Tidio, SleekFlow and Freshchat handle bot training and handoff, and read up on how support teams actually use chatbots and where customers give up on them. Most tools made training easy and review hard, and handoff often meant starting over. Those became the two things we wouldn't do.",
+            "From there I brainstormed directions, mapped the flows, and took them through several rounds of review with my manager before anything went to engineering.",
+          ],
+        },
+        {
+          heading: "Every state gets a designed answer",
+          body: [
+            "Before drawing screens I listed the states a conversation can be in: the bot knows the answer, it doesn't, a person is being connected, nobody is free yet, and the agent joins. Each one needed its own design, not a generic error.",
+            "When the bot doesn't know, it says so and offers a person instead of guessing. The agent joins the same thread and sees the whole conversation, so the customer never repeats themselves. If nobody is free, the queue offers email, a call, WhatsApp, Messenger or SMS instead of a dead wait.",
+          ],
+          shots: [
+            { src: img("velaro", "chatbot-states.webp"), alt: "Five chat window states: bot greeting, bot can't answer, connecting, in queue with other channels, agent joins the same thread", caption: "The five states, from the bot's greeting to an agent picking up the same thread.", wide: true },
+          ],
+        },
+        {
+          heading: "Training it, and checking what AI writes",
+          body: [
+            "Admins train the bot from a website, sitemap, files, FAQs or plain text, all in one tab, with a table showing what's trained and what's still processing. AI can draft FAQ answers from that content, but nothing trains until a person has edited or deleted each one.",
+          ],
+          shots: [
+            { src: img("velaro", "chatbot-training.webp"), alt: "The chatbot Training tab with data sources and a table of trained data and processing status", caption: "One Training tab for every source, with the status of each one." },
+            { src: img("velaro", "ai-faq-review.webp"), alt: "AI-generated FAQ answers, each with edit and delete, above Regenerate and Upload and Train", caption: "AI drafts the answers. A person approves them before the bot learns." },
+          ],
+        },
+        {
+          heading: "Measuring it",
+          body: [
+            "Bot reports split conversations into resolved, transferred and abandoned, and compare bot and agent ratings, so a team can see where the bot helps and where it should hand off sooner.",
+          ],
+          shots: [
+            { src: img("velaro", "chatbot-reports.webp"), alt: "AI chatbot report with resolution, transfer and abandonment rates and bot resolution versus agent handover", caption: "Resolution, transfer and abandonment, and how often the bot hands over.", wide: true },
+          ],
+        },
+        {
+          heading: "Shipping it",
+          body: [
+            "I wrote the requirements and acceptance criteria for each state, worked with our engineering team in Belarus during the build, reviewed builds against the Figma states and QA'd the flows before release. The chatbot shipped as part of Velaro's platform on the website widget, SMS and WhatsApp.",
+          ],
+        },
+      ],
+    },
     gallery: [
       { src: img("velaro", "inbox.webp"), alt: "The agent inbox with conversation list, thread and customer details", caption: "The agent inbox: every channel in one list, with notes, tags and pre-chat answers beside the thread.", wide: true },
       { src: img("velaro", "ai-chatbot.webp"), alt: "AI chatbot training sources and agent handoff settings", caption: "Training the AI chatbot on a site, files or text, and setting when it hands off to a person." },
-      { src: img("velaro", "ai-faq-review.webp"), alt: "AI-generated FAQ answers, each with edit and delete, above Regenerate and Upload and Train", caption: "The AI drafts FAQ answers. An admin edits or deletes each one before the bot learns from it." },
       { src: img("velaro", "workflow-builder.webp"), alt: "A visual workflow with a start trigger, message, branch and question", caption: "The visual workflow builder." },
       { src: img("velaro", "workflow-logs.webp"), alt: "Workflow logs with enrolled, active, completed and failed counts and a run timeline", caption: "Workflow logs: every run, including the ones that failed and why." },
       { src: img("velaro", "templates-and-deployment.webp"), alt: "Workflow templates, reporting and the deployment snippet", caption: "Workflow templates for common jobs, and the deployment step." },

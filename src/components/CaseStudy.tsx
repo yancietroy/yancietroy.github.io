@@ -88,6 +88,24 @@ export function CaseStudy({ project }: { project: PortfolioProject }) {
           </section>
         )}
 
+        {project.deepDive && (
+          <section className="shell py-14 md:py-20" aria-labelledby="deep-dive-title">
+            <p className="label" style={{ color: theme.accent }}>Deep dive</p>
+            <h2 id="deep-dive-title" className="display mt-3 max-w-[22ch] text-[clamp(1.9rem,4.4vw,3rem)] font-extrabold leading-[1.02] tracking-[-0.035em]">{project.deepDive.title}</h2>
+            <p className="measure mt-5 text-[1.15rem] leading-relaxed text-[var(--ink-2)]">{project.deepDive.intro}</p>
+            {project.deepDive.sections.map((section, index) => (
+              <div key={section.heading} className="mt-12 border-t rule pt-6">
+                <p className="label" style={{ color: theme.accent }}>{String(index + 1).padStart(2, "0")}</p>
+                <h3 className="display mt-2 text-[1.45rem] font-bold leading-tight tracking-[-0.015em]">{section.heading}</h3>
+                {section.body.map((paragraph) => (
+                  <p key={paragraph.slice(0, 40)} className="measure mt-3 leading-relaxed text-[var(--ink-2)]">{paragraph}</p>
+                ))}
+                {section.shots && <Gallery shots={section.shots} frame={theme.soft} />}
+              </div>
+            ))}
+          </section>
+        )}
+
         <section className="shell py-14 md:py-20">
           <h2 className="section-title">Screens</h2>
           <Gallery shots={project.gallery} frame={theme.soft} />

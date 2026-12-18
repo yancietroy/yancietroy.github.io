@@ -8,6 +8,5 @@ export const site = {
   location: "Rizal, Philippines",
   resumes: [
     { label: "Product Designer résumé", href: assetPath("/resume/Yancie-Troy-Saludo-Product-Designer.pdf") },
-    { label: "Design Engineer résumé", href: assetPath("/resume/Yancie-Troy-Saludo-Product-Design-Engineer.pdf") },
   ],
 } as const;

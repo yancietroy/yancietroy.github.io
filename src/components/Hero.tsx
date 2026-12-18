@@ -12,7 +12,18 @@ function Letters({ text, from, to }: { text: string; from?: string; to?: string 
     <>
       <span className="sr-only">{text}</span>
       <span aria-hidden="true">
-        {[...text].map((char, i) => (char === " " ? " " : <span key={i} className="lift" style={{ color: mix(i) }}>{char}</span>))}
+        {/* Each word stays on one line (letters are inline-blocks, so the browser could break mid-word otherwise). */}
+        {text.split(" ").map((word, w, words) => {
+          const offset = words.slice(0, w).join(" ").length + (w ? 1 : 0);
+          return (
+            <span key={w}>
+              {w ? " " : null}
+              <span className="inline-block whitespace-nowrap">
+                {[...word].map((char, i) => <span key={i} className="lift" style={{ color: mix(offset + i) }}>{char}</span>)}
+              </span>
+            </span>
+          );
+        })}
       </span>
     </>
   );
@@ -54,8 +65,8 @@ export function Hero() {
           <Letters text="Yancie Troy" /> <Letters text="Saludo." from="#7fd6a0" to="#ffee98" />
         </h1>
         <p className="settle settle-3 mt-7 max-w-[44ch] text-[clamp(1.1rem,2vw,1.3rem)] leading-relaxed text-[var(--ink-2)]">
-          Product designer who also builds. I designed, built and grew <PreviewPill project={grocery} /> to 30,000+ users, and shipped{" "}
-          <PreviewPill project={fifi} /> to the App Store. Before that, three years of B2B SaaS at Velaro and GrowthBox. Now I&rsquo;m looking for a team to join full-time.
+          Product designer for consumer apps and B2B SaaS. I designed and grew <PreviewPill project={grocery} /> to 30,000+ users, designed{" "}
+          <PreviewPill project={fifi} /> for the App Store, and spent three years designing B2B SaaS at Velaro and GrowthBox. Now I&rsquo;m looking for a team to join full-time.
         </p>
         <div className="settle settle-4 mt-9 flex flex-wrap items-center gap-3">
           <Link href="/#work" className="button button-solid button-press">See work <span className="nudge-down">↓</span></Link>

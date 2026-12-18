@@ -14,10 +14,10 @@ type State = "alarm" | "call" | "ended" | "snoozed";
 // Approved facts only (../troy-job-search/profile.md).
 const script = (greeting: string) => [
   `${greeting}! It's Fifi. Troy asked me to call you.`,
-  "Quick version: he's a product designer who also builds.",
-  "He designed and built me. I'm an alarm that rings like a call.",
-  "He also designed, built and grew GroceryBudget to 30,000+ users.",
-  "Before that, three years of B2B SaaS at Velaro and GrowthBox.",
+  "Quick version: he's a product designer.",
+  "He designed me. I'm an alarm that rings like a call.",
+  "He also designed and grew GroceryBudget to 30,000+ users.",
+  "And three years designing B2B SaaS at Velaro and GrowthBox.",
   "And the big news: he's looking for his next full-time role.",
   "Remote from the Philippines, and happy to work your team's hours.",
   "That's my time. Go say hi to him!",

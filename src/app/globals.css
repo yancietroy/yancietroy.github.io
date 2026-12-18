@@ -121,8 +121,9 @@ img { max-width: 100%; }
 .button-line:hover { border-color: var(--ink-3); }
 
 /* Load moment: the hero settles in, then the build line fills segment by segment. */
+/* Transform only: content stays visible even if the animation is delayed or never runs. */
 @keyframes settle {
-  from { opacity: 0; transform: translateY(0.35em); }
+  from { transform: translateY(0.35em); }
   to { opacity: 1; transform: none; }
 }
 .settle { animation: settle 900ms var(--ease-out) both; }

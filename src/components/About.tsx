@@ -5,7 +5,6 @@ import { Receipt } from "./Receipt";
 
 const toolkit = [
   { title: "Design", items: "Research, flows, interaction and visual design, design systems, accessibility" },
-  { title: "Build", items: "React Native, Expo, TypeScript, Firebase, Tailwind, Swift via native modules, Claude Code" },
   { title: "Measure", items: "PostHog, RevenueCat, pricing and paywall tests, cohort analysis, App Store optimization" },
 ];
 
@@ -24,10 +23,10 @@ export function About() {
           </div>
 
           <div className="p-6 md:p-8">
-            <p className="label text-[var(--ink-3)]">Product designer · Design engineer</p>
+            <p className="label text-[var(--ink-3)]">Product designer</p>
             <p className="display mt-3 text-[clamp(1.5rem,3vw,1.9rem)] font-bold leading-tight tracking-[-0.02em]">{site.name}</p>
             <p className="mt-3 max-w-[58ch] text-[var(--ink-2)]">
-              Three years designing B2B SaaS, and two consumer apps I designed, built and grew myself. I work from the problem to the
+              Three years designing B2B SaaS, and two consumer apps of my own that I designed and grew. I work from the problem to the
               release, and I read the numbers after. Both apps are live; what I want next is a full-time product team to do that
               work with.
             </p>

@@ -5,7 +5,7 @@ import { projects } from "@/content/projects";
 /** A slow belt of screens under the hero, each on its product's own color. Pauses on hover. */
 export function WorkMarquee() {
   // GroceryBudget is already the hero, and the earlier work is too rough for the first screen.
-  const hidden = ["grocerybudget", "earlier-work"];
+  const hidden = ["grocerybudget"];
   const tiles = projects.filter((project) => !hidden.includes(project.slug)).flatMap((project) => {
     const shots = [project.cover, ...(project.preview ?? project.gallery.filter((s) => !s.wide && !s.phone)).slice(0, 1)];
     return shots.map((shot) => ({ project, shot }));

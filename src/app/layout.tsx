@@ -20,7 +20,7 @@ const mono = localFont({ src: "./fonts/JetBrainsMono-latin.woff2", weight: "100 
 export const metadata: Metadata = {
   title: "Yancie Troy Saludo, product designer",
   description:
-    "Product designer with 3+ years in B2B SaaS who also designs and builds his own apps: GroceryBudget (30,000+ users) and Fifi, both live in the App Store.",
+    "Product designer with 3.5 years across B2B SaaS and consumer mobile. Designed GroceryBudget (30,000+ users) and Fifi, both live in the App Store.",
 };
 
 export const viewport: Viewport = { themeColor: "#0e0f11" };

@@ -9,7 +9,9 @@ import { SiteHeader } from "./SiteHeader";
 export function CaseStudy({ project }: { project: PortfolioProject }) {
   const { theme } = project;
   const bleed = project.cover.bleed;
-  const next = projects[(projects.findIndex((p) => p.slug === project.slug) + 1) % projects.length];
+  // "Next project" cycles through listed work only; archived pages point back into it.
+  const listed = projects.filter((p) => p.group !== "archive");
+  const next = listed[(listed.findIndex((p) => p.slug === project.slug) + 1) % listed.length];
   const divider = `color-mix(in srgb, ${theme.fg} 22%, transparent)`;
   const facts = [
     ["Role", project.role],

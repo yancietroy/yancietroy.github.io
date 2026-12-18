@@ -8,7 +8,9 @@ export const generateStaticParams = () => projects.map(({ slug }) => ({ slug }))
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const project = getProject((await params).slug);
-  return project ? { title: `${project.name}, Yancie Troy Saludo`, description: project.summary } : {};
+  return project
+    ? { title: `${project.name}, Yancie Troy Saludo`, description: project.summary, ...(project.group === "archive" ? { robots: { index: false } } : {}) }
+    : {};
 }
 
 export default async function WorkPage({ params }: { params: Promise<{ slug: string }> }) {

@@ -27,7 +27,7 @@ export function About() {
             <p className="display mt-3 text-[clamp(1.5rem,3vw,1.9rem)] font-bold leading-tight tracking-[-0.02em]">{site.name}</p>
             <p className="mt-3 max-w-[58ch] text-[var(--ink-2)]">
               Three years designing B2B SaaS, and two consumer apps of my own that I designed and grew. I work from the problem to the
-              release, and I read the numbers after. Both apps are live; what I want next is a full-time product team to do that
+              release (I can ship what I design myself, so handoff to engineers is easy), and I read the numbers after. Both apps are live; what I want next is a full-time product team to do that
               work with.
             </p>
 

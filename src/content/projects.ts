@@ -3,7 +3,8 @@ import { assetPath } from "@/lib/assetPath";
 // Every claim here must trace to ../troy-job-search/profile.md, the résumé, or the
 // grocerybudget / ringrise repos. Metrics: approved durable ones only (see CLAUDE.md).
 
-export type ProjectGroup = "product" | "work" | "more";
+/** "archive": kept and reachable by URL, but not listed on the home page or in the sitemap (2026-12-18). */
+export type ProjectGroup = "product" | "work" | "more" | "archive";
 
 export interface Theme {
   /** Band background. Keep it deep: the site is dark and bright bands glare. */
@@ -130,6 +131,26 @@ export const projects: readonly PortfolioProject[] = [
         "After the onboarding and paywall redesign, I ran three tests on what to give away and how hard to push for the sale. Each had a pre-set rule for what would count as a win, so I couldn't talk myself into a result after the fact.",
       sections: [
         {
+          heading: "Before: a feature tour",
+          body: [
+            "In March 2026 onboarding was four swipeable slides with a slogan each (\"Every grocery trip, planned and budgeted\", \"Your spending and savings, all in one place\") ending on Get Started. The slides explained features, but none of them said what Premium adds or how a trial works.",
+          ],
+          shots: [
+            { src: img("grocerybudget", "onboarding-old-1.webp"), alt: "Old onboarding slide one: three budget cards and the line Every grocery trip, planned and budgeted", caption: "March 2026: slide one of a four-slide tour.", phone: true },
+            { src: img("grocerybudget", "onboarding-old-4.webp"), alt: "Old onboarding slide four: total spent card, store price comparison and a Get Started button", caption: "Slide four of the old tour.", phone: true },
+          ],
+        },
+        {
+          heading: "After: the paywall explains the trial",
+          body: [
+            "The paywall now opens on a short video of the app being used in a real aisle, then answers the three questions people have before a trial: what do I get today, when will I be reminded, and what happens after. A Free vs Premium table and a simple savings chart sit below, and the price and button stay pinned at the bottom.",
+          ],
+          shots: [
+            { src: img("grocerybudget", "paywall-now.webp"), alt: "Current paywall: app video in a supermarket aisle, Start a Free 7-Day Trial, a Today and Day 5 timeline, and a pinned Redeem your free week button", caption: "The paywall today: the app in an aisle, then the trial timeline.", phone: true },
+            { src: img("grocerybudget", "paywall-plans.webp"), alt: "Lower paywall: Free vs Premium feature table and a chart of spending with and without GroceryBudget", caption: "Further down: what's free, what's Premium, and why it pays for itself.", phone: true },
+          ],
+        },
+        {
           heading: "Free scans: does scarcity sell?",
           body: [
             "The theory was that removing the free label and receipt scans would push more people to pay. It did the opposite. Without the free scans, purchases per onboarded user fell from 15.5% to 9.9% (p ≈ 0.049).",
@@ -161,7 +182,7 @@ export const projects: readonly PortfolioProject[] = [
       ],
     },
     build:
-      "Designed in Figma and built in React Native and Expo with TypeScript and Firebase, through AI-assisted development with Claude Code. Scanning runs on the Gemini API behind Firebase Cloud Functions. I run the whole pipeline: analytics in PostHog, subscriptions in RevenueCat, releases to both stores, and the content site.",
+      "Designed in Figma and built in React Native and Expo with TypeScript and Firebase, with Claude Code doing the typing: I make the product and design calls, and I can take a design all the way to a shipped release myself. Scanning runs on the Gemini API behind Firebase Cloud Functions. I run the whole pipeline: analytics in PostHog, subscriptions in RevenueCat, releases to both stores, and the content site.",
     links: [{ label: "grocerybudget.app", href: "https://www.grocerybudget.app/" }],
   },
   {
@@ -232,15 +253,19 @@ export const projects: readonly PortfolioProject[] = [
     proof: [
       "Owned design from Figma spec to release for the inbox, chat widget and admin",
       "Built the Tailwind-based design system used across the platform",
-      "Primary QA for 20+ third-party integrations",
+      "Wrote the requirements and acceptance criteria, and reviewed builds against Figma",
     ],
     context:
-      "Velaro lets support teams answer live chat, SMS, WhatsApp and calls from one place, with AI chatbots handling the first reply. I joined as a product designer and owned core surfaces from Figma through release, working with engineering every day. Over time my role grew to cover requirements, acceptance criteria, QA and integrations.",
+      "Velaro lets support teams answer live chat, SMS, WhatsApp and calls from one place, with AI chatbots handling the first reply. I joined as a product designer and owned core surfaces from Figma through release, working with engineering every day. Over time my role grew to cover requirements, acceptance criteria, QA and integrations. I worked alongside another product designer and reported to Velaro's director of CX; the screens on this page are ones I designed or co-designed. Velaro didn't share product metrics with its design contractors, so this case study shows decisions and shipped work rather than numbers.",
     scope: ["Agent inbox", "Chat window and Chat Window Designer", "AI chatbot builder and knowledge training", "Visual workflow builder", "IVR and sentiment analysis", "Reporting and SLA", "Admin and settings", "Design system"],
     decisions: [
       {
         title: "Design the system, not the screen",
         body: "The chatbot builder, workflow builder and IVR are tools people configure, so most of the work was mapping states, branches and failures before drawing anything. What happens when the bot can't answer? It hands off to a person, triggered by phrases the admin controls.",
+      },
+      {
+        title: "Replacing a builder nobody wanted to use",
+        body: "The workflow builder I inherited looked like software from the early 2000s and was hard to follow: admins couldn't tell what a workflow would do until it ran. I redesigned it as a visual canvas where every trigger, message, branch and question is a block you can read top to bottom, with logs that show every run, including the ones that failed and why.",
       },
       {
         title: "Show the result next to every setting",
@@ -364,6 +389,91 @@ export const projects: readonly PortfolioProject[] = [
       { src: img("allie", "mentoring-notes.webp"), alt: "A practitioner's action list next to an open mentoring note", caption: "A mentoring note open beside the actions it created." },
       { src: img("allie", "invite-role.webp"), alt: "Invite user modal explaining what a practitioner can see", caption: "Inviting someone says what their role can see before you send it." },
       { src: img("allie", "permissions.webp"), alt: "Permissions table of metrics against clinic leader, mentor and practitioner roles", caption: "Owners choose which metrics each role can see." },
+    ],
+  },
+  {
+    slug: "family-hub",
+    name: "Family hub",
+    group: "archive",
+    summary: "A shared family calendar, chore chart and grocery list for a kitchen wall display and phones.",
+    role: "Product Designer (design test)",
+    period: "2026",
+    platform: "Wall display and iOS",
+    theme: { bg: "#2a241c", fg: "#fbf6ee", accent: "#9fdcb5", soft: "#f3ece0" },
+    cover: { src: img("family-hub", "wall-today.webp"), alt: "The Today view on a wall display: schedule, chores, groceries and to-dos", caption: "Today, on the wall." },
+    proof: ["One system across a wall display, phone and standby", "Every family member has a colour that follows them everywhere"],
+    context:
+      "A design test for a family-calendar product. A family's day lives in a few places at once: the school run, the dentist, who still has chores left, what's missing from the fridge. The brief was a screen that sits in the kitchen and a phone app that keeps everyone on the same page.",
+    scope: ["Wall display", "Phone app", "Chores and rewards", "Standby and night mode"],
+    decisions: [
+      {
+        title: "Readable from across the kitchen",
+        body: "The clock, the next event and each person's colour are the biggest things on the wall. Details like notes and locations only show for the event that's up next.",
+      },
+      {
+        title: "A colour per person",
+        body: "Maya is green and Leo is amber on every event, chore and progress bar, on the wall and on the phone, so nobody has to read a name to know whose it is.",
+      },
+      {
+        title: "Chores kids want to finish",
+        body: "Each chore earns stars toward a goal the kid picked, like a pool day or choosing movie night. Progress bars show how close they are.",
+      },
+    ],
+    gallery: [
+      { src: img("family-hub", "wall-week.webp"), alt: "Week view with each day's events colour-coded by person", caption: "The week at a glance, today highlighted.", wide: true },
+      { src: img("family-hub", "wall-chores.webp"), alt: "Chore columns for Maya, Leo, Dad and Mom with stars and check marks", caption: "Chores per person, with stars toward each kid's goal.", wide: true },
+      { src: img("family-hub", "phone-today.webp"), alt: "Phone home screen with the next event and kids' chore progress", caption: "On the phone: what's next, and how the kids are doing.", phone: true },
+      { src: img("family-hub", "phone-chores.webp"), alt: "Phone chores list with progress toward star goals", caption: "Checking off chores from the phone.", phone: true },
+      { src: img("family-hub", "standby-night.webp"), alt: "Night standby screen with the clock and tomorrow's first event", caption: "Standby at night: the time and tomorrow's first event.", phone: false },
+    ],
+  },
+  {
+    slug: "marketing-sites",
+    name: "Marketing sites",
+    group: "archive",
+    summary: "Marketing sites for Allie and for UWAI, an Australian membership app for gift-card savings.",
+    role: "UX/UI Designer",
+    platform: "Web",
+    theme: { bg: "#4a1f12", fg: "#fff6f1", accent: "#ffd2bf", soft: "#fdebe3" },
+    cover: { src: img("marketing-sites", "allie-landing.webp"), alt: "Allie's marketing home page", caption: "Allie's home page." },
+    proof: ["Two sites, two very different audiences", "Landing, feature, pricing and about pages"],
+    context:
+      "Allie had to make a dense analytics product feel manageable to clinic owners. UWAI had to sell a savings membership to shoppers in a few seconds. Same job, opposite ends: make the value clear fast, then point to one action.",
+    scope: ["Information architecture", "Page layouts", "Messaging hierarchy", "Visual design"],
+    decisions: [
+      {
+        title: "Show the product, not adjectives",
+        body: "Allie's feature pages lead with real dashboard, notes, timesheet and data-view screens, so a clinic can judge whether it fits before booking a demo.",
+      },
+      {
+        title: "Sell the saving in one look",
+        body: "UWAI's hero puts a real gift card and its discounted price on screen, with the brands members already shop at right below.",
+      },
+    ],
+    gallery: [
+      { src: img("marketing-sites", "allie-features.webp"), alt: "Allie feature pages for notes, timesheets, dashboards and data view", caption: "Allie's feature pages.", wide: true },
+      { src: img("marketing-sites", "allie-pricing.webp"), alt: "Allie pricing page", caption: "Allie pricing." },
+      { src: img("marketing-sites", "uwai-landing.webp"), alt: "UWAI landing page with a Coles gift card offer", caption: "UWAI's landing page." },
+      { src: img("marketing-sites", "uwai-about.webp"), alt: "UWAI about page and brand refresh", caption: "UWAI's about page and brand refresh.", wide: true },
+    ],
+  },
+  {
+    slug: "earlier-work",
+    name: "Earlier work",
+    group: "archive",
+    summary: "E-commerce sites and app concepts from my internship and UX training.",
+    role: "UI/UX Designer",
+    platform: "Web and mobile",
+    theme: { bg: "#2b2f36", fg: "#f4f5f7", accent: "#aab3c2", soft: "#eceef1" },
+    cover: { src: img("earlier-work", "nifty.webp"), alt: "Nifty e-commerce site concept", caption: "Nifty, an e-commerce concept." },
+    proof: ["GoCommerce internship", "Coursera UI/UX certification"],
+    context: "Work from my GoCommerce internship and UI/UX coursework.",
+    scope: ["E-commerce", "Mobile app concepts", "Visual design"],
+    decisions: [],
+    gallery: [
+      { src: img("earlier-work", "gluta-c.webp"), alt: "Gluta-C skincare website revamp", caption: "Gluta-C, a skincare e-commerce revamp." },
+      { src: img("earlier-work", "soundcore.webp"), alt: "Soundcore product site concept", caption: "Soundcore, a product site concept." },
+      { src: img("earlier-work", "seatmi.webp"), alt: "SeatMi cinema booking app screens", caption: "SeatMi, a cinema seat-booking app." },
     ],
   },
 ] as const;
